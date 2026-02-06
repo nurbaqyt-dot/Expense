@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="head-title">
+        <h1>Expense List</h1>
+        <h2>Add what you spent</h2>
+      </div>
+      <div class="all-add">
+        <p style="font-weight: 600; font-size: 23px">Add Expense</p>
+        <hr />
+        <p>Name:</p>
+        <input class="inputOne" type="text" placeholder="name..." />
+        <p>Amount:</p>
+        <input class="inputTwo" type="text" placeholder="amount..." />
+        <button class="add-btn">Add</button>
+        <p class="error" id="error"></p>
+      </div>
+      <div class="total">
+        <p>Total:</p>
+        <p class="total-price">0</p>
+      </div>
+      <div class="expenses">
+        <div class="exp-top">
+          <p>Expenses</p>
+          <hr />
+        </div>
+      </div>
+    </div>
+    <script>
+      let inputOne = document.querySelector(".inputOne");
+      let inputTwo = document.querySelector(".inputTwo");
+      let btn = document.querySelector(".add-btn");
+      let name = document.getElementById("name");
+      let price = document.getElementById("price");
+      let error = document.getElementById("error");
+      let total = document.querySelector(".total-price");
+      let expenses = document.querySelector(".expenses");
+
+      btn.addEventListener("click", function () {
+        if (inputOne.value === "" || inputTwo.value === "") {
+          error.textContent = "Please fill out all fields!";
+          return;
+        }
+        error.textContent = "";
+
+        let newElement = document.createElement("div");
+        newElement.innerHTML = `<div style="display: flex; justify-content: space-between" class="div">
+        <p>${inputOne.value}</p>
+        <div style="display: flex; gap: 10px">
+          <p>${inputTwo.value}</p>
+        <button class="clear">x</button>
+        </div>
+      </div>`;
+        expenses.appendChild(newElement);
+
+        total.innerText = +total.innerText + +inputTwo.value;
+
+        inputOne.value = "";
+        inputTwo.value = "";
+
+        let clear = newElement.querySelector(".clear");
+        clear.addEventListener("click", function () {
+          expenses.removeChild(newElement);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ececee;
+}
+.head-title h1 {
+  font-weight: bold;
+  font-size: 50px;
+}
+.head-title h2 {
+  font-weight: 100;
+  color: gray;
+}
+.head-title {
+  text-align: center;
+}
+.all-add {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+.inputOne {
+  padding: 10px;
+  width: 90%;
+}
+.inputTwo {
+  padding: 10px;
+  width: 90%;
+}
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgb(4, 113, 255);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.total {
+  display: flex;
+  background-color: rgba(249, 249, 249, 0.878);
+  padding: 15px;
+  justify-content: center;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+.expenses {
+  background-color: white;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+.exp-main {
+  display: flex;
+  justify-content: space-between;
+}
+.error {
+  color: red;
+  font-size: 10px;
+}
